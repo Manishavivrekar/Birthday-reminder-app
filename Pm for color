@@ -1,0 +1,170 @@
+Update the dashboard card color system to use a clean, modern enterprise/fintech semantic color scheme.
+
+IMPORTANT:
+- Keep the overall dashboard LIGHT and WHITE-DOMINATED.
+- Do not make entire cards heavily colored.
+- Keep card backgrounds white.
+- Use color mainly for the card icon, subtle left/top accent border, status text, and relevant indicators.
+- Keep large numeric values primarily dark navy for readability.
+- Do not use random colors for different cards.
+- Colors must communicate meaning consistently.
+- Maintain the existing layout, spacing, typography, functionality, click behavior, drawer behavior, charts, and responsiveness. Only improve the semantic color treatment.
+
+COLOR PALETTE:
+
+Primary / Informational:
+- Blue: #2563EB
+- Light Blue: #EFF6FF
+
+Success / Healthy:
+- Green: #16A34A
+- Light Green: #F0FDF4
+
+Neutral / Normal:
+- Dark Navy text: #172033
+- Secondary text: #64748B
+- Border: #E2E8F0
+
+Warning / Pending / Held:
+- Amber: #D97706
+- Light Amber: #FFFBEB
+
+Error / Failed / Restricted:
+- Red: #DC2626
+- Light Red: #FEF2F2
+
+SEMANTIC CARD MAPPING:
+
+1. POSTING REQUESTS
+- Meaning: General/informational/active
+- Icon: Blue #2563EB
+- Accent border: Blue #2563EB
+- Number: Dark Navy #172033
+- Supporting text: Gray #64748B
+
+2. CUSTOMERS
+- Meaning: General entity information
+- Icon: Blue #2563EB
+- Accent border: Blue #2563EB
+- Number: Dark Navy #172033
+- Supporting text: Gray by default
+- If the card contains a restriction indicator such as "1 restricted", make ONLY that status/indicator red, not the entire card.
+
+3. ACCOUNTS
+- Meaning: Normal/healthy account information
+- Icon: Teal/Green #0F766E
+- Accent border: #0F766E
+- Number: Dark Navy #172033
+- Supporting text: Gray
+- Any restricted indicator should be Red.
+
+4. DISPOSITIONS
+- Meaning: Pending/action required
+- Icon: Amber #D97706
+- Accent border: Amber #D97706
+- Number: Dark Navy #172033
+- "3 pending": Amber #D97706
+
+5. HELD POSTINGS
+- Meaning: On hold / awaiting resolution
+- Icon: Amber #D97706
+- Accent border: Amber #D97706
+- Number: Dark Navy #172033
+- "Awaiting resolution": Amber #D97706
+
+6. FAILED POSTINGS
+- Meaning: Error/failure
+- Icon: Red #DC2626
+- Accent border: Red #DC2626
+- Number: Dark Navy #172033 by default
+- "Did not complete": Red #DC2626
+
+7. RESTRICTED CUSTOMERS
+- Meaning: Restriction/block requiring attention
+- Icon: Red #DC2626
+- Accent border: Red #DC2626
+- Number: Dark Navy #172033
+- "Active posting restriction": Red #DC2626
+
+8. PENDING DISPOSITIONS
+- Meaning: Pending/not completed
+- Icon: Amber #D97706
+- Accent border: Amber #D97706
+- Number: Dark Navy #172033
+- "Not yet closed": Amber #D97706
+
+IMPORTANT DYNAMIC BEHAVIOR:
+
+Do not color the large number red or green simply because the card represents failure or success.
+
+The number should reflect the state/value.
+
+Examples:
+
+FAILED POSTINGS = 0
+- Keep "0" Dark Navy.
+- Use Red for the failure icon/category.
+- Supporting status can remain muted or red.
+
+FAILED POSTINGS = 3
+- The "3" can become Red or remain Dark Navy depending on the existing design hierarchy.
+- Red icon and Red status should clearly indicate the issue.
+
+HELD POSTINGS = 0
+- Keep "0" Dark Navy.
+- Amber icon can remain subtle.
+- Status should be muted because there is nothing currently held.
+
+HELD POSTINGS = 4
+- Amber icon.
+- Amber status.
+- The value can remain Dark Navy or use subtle Amber emphasis.
+
+SUCCESSFUL POSTINGS = 25
+- Use Green icon.
+- Use Green success/status indicator.
+- Keep the large "25" Dark Navy unless there is already an established dynamic-number convention.
+
+GENERAL DESIGN RULE:
+
+Use this semantic hierarchy consistently:
+
+CARD
+├── Small title/label → #64748B
+├── Large number → #172033
+├── Semantic icon → Blue / Teal / Green / Amber / Red
+├── Accent border → corresponding semantic color
+└── Status/supporting text → corresponding semantic color when it represents an actionable state
+
+SEMANTIC MEANING:
+- Blue = Information / active / general
+- Teal = Normal / healthy / operational
+- Green = Success / healthy completion
+- Amber = Pending / held / awaiting action
+- Red = Failed / restricted / error
+- Gray = Neutral / secondary information
+
+VISUAL STYLE:
+- White card backgrounds.
+- Very subtle shadows.
+- Soft rounded corners.
+- Thin semantic accent border.
+- Avoid saturated full-card backgrounds.
+- Avoid excessive colored text.
+- Avoid making every element colorful.
+- Maintain strong contrast and accessibility.
+- Keep the dashboard visually calm and professional.
+- White should remain the dominant color.
+- Semantic colors should act as visual signals rather than decoration.
+
+Also ensure the same semantic color rules are applied consistently to:
+- Card icons
+- Card accent borders
+- Status text
+- Badges
+- Tooltips
+- KPI indicators
+- Drawer/status details
+- Any corresponding success/warning/error indicators elsewhere in the dashboard.
+
+Do not change existing business logic or data mapping. Only improve the visual semantic color system and make it consistent across the entire dashboard.
