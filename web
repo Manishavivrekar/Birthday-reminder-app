@@ -1,0 +1,1084 @@
+Build a complete **local React web application** called **“SpeakFlow – Hindi to Natural English Speaking Coach”**.
+
+### 1. PURPOSE
+
+The application is designed specifically for a **Hindi-background, intermediate-level English speaker** who understands English reasonably well but struggles with:
+
+* Speaking normal sentences spontaneously
+* Finding the right English words while speaking
+* Translating thoughts from Hindi into English
+* Knowing whether a sentence is grammatically correct
+* Speaking naturally instead of translating word-by-word
+* Fear of making grammatical mistakes
+* Lack of confidence during conversations
+* Speaking in meetings and office situations
+* Finding the right sentence quickly during real-life situations
+
+The application should act like a **daily English speaking coach**, not like a traditional grammar-learning website.
+
+The core learning flow should be:
+
+**Hindi Thought → Natural English → Listen → Shadow → Speak → Get Feedback → Repeat**
+
+The application must work locally on an office computer without requiring a backend initially.
+
+---
+
+# 2. TECHNOLOGY
+
+Use:
+
+* React
+* JavaScript
+* Vite
+* Modern CSS or Tailwind CSS
+* React Router
+* LocalStorage for progress
+* Web Speech API where supported
+* SpeechSynthesis API for text-to-speech
+* SpeechRecognition/Web Speech API for speaking practice where available
+* No backend required for Version 1
+* No database required for Version 1
+
+The application must be easy to run locally using:
+
+```bash
+npm install
+npm run dev
+```
+
+Avoid unnecessary dependencies.
+
+Create clean reusable React components.
+
+---
+
+# 3. DESIGN PHILOSOPHY
+
+The UI should feel like a **modern personal speaking coach**, not a school/education portal.
+
+Use:
+
+* Clean light theme
+* White cards
+* Soft shadows
+* Rounded corners
+* Large readable typography
+* Calm professional colors
+* Minimal visual clutter
+* Large microphone/speaking buttons
+* Progress indicators
+* Friendly encouraging messages
+
+The interface should be comfortable for someone who may already feel nervous about speaking English.
+
+Avoid making the user feel like they are being tested.
+
+Instead of:
+
+❌ “Wrong Answer”
+
+Use:
+
+✅ “Almost there — try saying it this way.”
+
+Instead of:
+
+❌ “Grammar Error”
+
+Use:
+
+✅ “A more natural way to say this is…”
+
+---
+
+# 4. MAIN DASHBOARD
+
+Create a dashboard with:
+
+### Header
+
+Logo:
+
+**SpeakFlow**
+
+Subtitle:
+
+**Think in Hindi. Speak naturally in English.**
+
+Navigation:
+
+* Home
+* Daily Practice
+* Situations
+* Shadowing
+* Speaking
+* Progress
+* Saved Phrases
+
+---
+
+### Dashboard hero section
+
+Show:
+
+**Good evening, Manisha 👋**
+
+**What do you want to practice today?**
+
+Buttons:
+
+* 🗣️ Speak for 5 minutes
+* 🎧 Shadow a conversation
+* 🇮🇳 Hindi → English
+* 💼 Office English
+
+---
+
+### Daily progress
+
+Display:
+
+* Today's practice: 12 min
+* Sentences practiced: 18
+* Speaking attempts: 9
+* Current streak: 6 days
+* Words learned: 24
+
+Use attractive progress cards.
+
+---
+
+# 5. “I WANT TO SAY THIS” FEATURE
+
+This should be one of the most important features.
+
+Create a large input box:
+
+### “What do you want to say?”
+
+Placeholder:
+
+> Type your thought in Hindi...
+
+Example:
+
+> “Mujhe ye kaam complete karne mein thoda time lagega.”
+
+After clicking:
+
+**Make it Natural English**
+
+show:
+
+### Natural English
+
+> “It will take me a little time to complete this.”
+
+Then show:
+
+### Simple version
+
+> “I need some time to finish this.”
+
+### More professional version
+
+> “I’ll need some time to complete this.”
+
+### Why?
+
+Explain briefly:
+
+> “Take me some time” is a natural English expression for saying something requires time.
+
+Buttons:
+
+🔊 Listen
+🎙️ Speak
+⭐ Save
+
+Also show:
+
+**Word-by-word translation**
+
+but clearly mark it as:
+
+> ⚠️ Literal translation — not always natural English.
+
+---
+
+# 6. DAILY NORMAL SPEAKING
+
+Create a section:
+
+## “Daily English from Hindi”
+
+Each day provide 10–20 practical sentences.
+
+Categories:
+
+* Morning
+* Getting ready
+* Cooking
+* Cleaning
+* Eating
+* Talking to family
+* Phone calls
+* Shopping
+* Office
+* Meetings
+* Travel
+* Evening
+* Before sleeping
+
+Example:
+
+Hindi:
+
+> “Mujhe abhi office ke liye ready hona hai.”
+
+Natural English:
+
+> “I need to get ready for work now.”
+
+Another:
+
+Hindi:
+
+> “Tumne khana kha liya?”
+
+Natural English:
+
+> “Have you eaten?”
+
+Another:
+
+Hindi:
+
+> “Mujhe samajh nahi aa raha ki ye kaise karna hai.”
+
+Natural English:
+
+> “I’m not sure how to do this.”
+
+Each sentence should provide:
+
+1. Hindi
+2. Natural English
+3. Simple English
+4. Professional English when applicable
+5. Audio
+6. Shadowing
+7. Speak yourself
+8. Save phrase
+
+---
+
+# 7. REAL-LIFE SITUATION CATEGORIES
+
+Create a beautiful category page.
+
+Categories:
+
+### 🏠 Home
+
+Subcategories:
+
+* Morning routine
+* Bedroom
+* Living room
+* Cleaning
+* Family conversation
+* Asking for help
+
+### 🍳 Kitchen
+
+* Cooking
+* Preparing vegetables
+* Making tea/coffee
+* Asking for ingredients
+* Washing dishes
+* Talking about food
+
+### 💼 Office
+
+* Starting work
+* Asking colleagues questions
+* Giving updates
+* Asking for help
+* Explaining problems
+* Talking to manager
+* Talking to client
+
+### 👥 Meetings
+
+* Starting meeting
+* Joining late
+* Giving an update
+* Asking clarification
+* Disagreeing politely
+* Sharing an opinion
+* Interrupting politely
+* Summarizing
+* Closing meeting
+
+### 📞 Phone
+
+* Calling someone
+* Asking someone to wait
+* Asking someone to repeat
+* Poor connection
+* Leaving a message
+
+### 🛒 Shopping
+
+### 🚕 Travel
+
+### 🍽️ Restaurant
+
+### 🏨 Hotel
+
+### 🏥 Doctor
+
+### 👨‍👩‍👧 Family
+
+### 💬 Small Talk
+
+### 🇺🇸 International Workplace
+
+Each category should contain realistic conversational sentences.
+
+---
+
+# 8. SHADOWING PRACTICE
+
+Create a dedicated:
+
+## 🎧 Shadowing Room
+
+Explain:
+
+> Shadowing means listening to a sentence and speaking along with it at almost the same time.
+
+Provide short conversations rather than long lessons.
+
+Example:
+
+### Situation: Office Daily Stand-up
+
+Person A:
+
+> “Good morning. How are you doing?”
+
+Person B:
+
+> “Good morning. I’m doing well. I’m working on the dashboard today.”
+
+Person A:
+
+> “Are you facing any blockers?”
+
+Person B:
+
+> “No major blockers at the moment.”
+
+Controls:
+
+▶ Play
+⏸ Pause
+🔁 Replay
+🐢 Slow
+🎙️ Shadow
+
+Provide speeds:
+
+* 0.75x
+* 1x
+* 1.25x
+
+Highlight the current sentence while audio is playing.
+
+---
+
+# 9. SHORT VIDEO / MICRO-LESSONS
+
+Create a section:
+
+## 🎬 60-Second English
+
+Lessons should be extremely short.
+
+Examples:
+
+### “How to say I don't understand”
+
+Teach:
+
+❌ “I didn't understand what you are saying.”
+
+Better:
+
+✅ “I didn't quite understand.”
+
+Professional:
+
+✅ “Could you please clarify that?”
+
+---
+
+### “How to buy yourself time while speaking”
+
+Teach:
+
+* “Let me think for a second.”
+* “Give me a moment.”
+* “Let me put it another way.”
+* “What I mean is…”
+
+The application should focus on **speaking survival phrases**.
+
+---
+
+# 10. SPEAKING PRACTICE
+
+Create:
+
+## 🎙️ Speak Now
+
+Show a situation:
+
+> You are in an office meeting and your manager asks:
+
+> “Can you give us a quick update?”
+
+User speaks into microphone.
+
+Capture speech using Web Speech API where supported.
+
+Show:
+
+### You said:
+
+> “Actually I am working on dashboard and yesterday I completed…”
+
+Then provide:
+
+### More natural:
+
+> “I’m working on the dashboard, and I completed…”
+
+Provide:
+
+* Grammar correction
+* Natural sentence
+* Missing words
+* Better vocabulary
+* Optional professional version
+
+Do NOT overwhelm the learner with corrections.
+
+Prioritize:
+
+1. Meaning
+2. Naturalness
+3. Major grammar issue
+4. Pronunciation where possible
+
+---
+
+# 11. “I DON'T KNOW HOW TO SAY IT”
+
+Create a prominent button:
+
+### 🆘 I don't know how to say this
+
+User can type Hindi.
+
+Example:
+
+> “Mujhe politely mana karna hai.”
+
+Application generates examples:
+
+### Casual
+
+> “I don't think I can do that.”
+
+### Polite
+
+> “I'm afraid I won't be able to do that.”
+
+### Professional
+
+> “Unfortunately, I won't be able to take this up right now.”
+
+Also show:
+
+**When to use each sentence**
+
+---
+
+# 12. SPEAKING STARTERS
+
+Create a page called:
+
+## “Never Get Stuck”
+
+Teach sentence starters.
+
+### When thinking
+
+* “Let me think.”
+* “Well…”
+* “Actually…”
+* “Let me explain.”
+
+### When explaining
+
+* “What I mean is…”
+* “The main point is…”
+* “Basically…”
+
+### When you don't understand
+
+* “Could you repeat that?”
+* “Could you explain that again?”
+* “I'm not quite sure I understood.”
+
+### When agreeing
+
+* “Exactly.”
+* “I agree.”
+* “That makes sense.”
+
+### When disagreeing
+
+* “I see your point, but…”
+* “I look at it slightly differently.”
+
+### When correcting yourself
+
+* “Let me rephrase that.”
+* “What I meant was…”
+
+This section should help reduce speaking hesitation.
+
+---
+
+# 13. OFFICE ENGLISH
+
+Create a dedicated Office English dashboard.
+
+Sections:
+
+### Daily Stand-up
+
+Examples:
+
+> “Yesterday, I worked on…”
+
+> “Today, I'll be working on…”
+
+> “I'm currently blocked by…”
+
+### Asking for help
+
+> “Could you help me understand this?”
+
+> “Could you walk me through this?”
+
+### Giving updates
+
+> “I've completed the UI changes.”
+
+> “I'm currently working on the backend integration.”
+
+### Client communication
+
+> “Let me check that and get back to you.”
+
+> “Could you please clarify the requirement?”
+
+### Meetings
+
+> “Can I add something here?”
+
+> “I have a question regarding this.”
+
+> “Just to make sure I understand correctly…”
+
+Include realistic React/IT workplace examples because the learner may need technical workplace English.
+
+---
+
+# 14. GRAMMAR WITHOUT BORING GRAMMAR LESSONS
+
+Do not create long grammar chapters.
+
+Instead, teach grammar through speaking.
+
+For example:
+
+User says:
+
+> “Yesterday I go office.”
+
+Show:
+
+❌ Yesterday I go office.
+
+✅ Yesterday I went to the office.
+
+Then explain:
+
+> Because “yesterday” refers to the past, use “went.”
+
+Keep explanations under 2–3 lines.
+
+Create micro grammar topics:
+
+* is/am/are
+* was/were
+* do/does/did
+* have/has/had
+* will/would
+* can/could
+* should
+* prepositions
+* articles
+* past tense
+* present continuous
+* question formation
+
+---
+
+# 15. WORD-FINDING TRAINING
+
+Create:
+
+## “Find the Word”
+
+Show:
+
+> “Mujhe woh word yaad nahi aa raha…”
+
+Then teach useful recovery phrases:
+
+> “I can't remember the word.”
+
+> “What's the word for…?”
+
+> “I mean…”
+
+> “Let me explain it another way.”
+
+This is extremely important because the goal is not to know every English word.
+
+The user should learn how to **continue speaking even when a word doesn't come to mind**.
+
+---
+
+# 16. DAILY 10-MINUTE PLAN
+
+Create an automatic daily routine:
+
+### Minute 1–2
+
+5 Hindi → English sentences
+
+### Minute 3–5
+
+Shadow one short conversation
+
+### Minute 6–8
+
+Speak about a real-life topic
+
+### Minute 9
+
+Learn 3 useful phrases
+
+### Minute 10
+
+Review yesterday's phrases
+
+Display:
+
+**Today's mission**
+
+> “Talk about what you did at work today for 60 seconds.”
+
+After completion:
+
+🎉 “You completed today's speaking practice.”
+
+---
+
+# 17. PROGRESS TRACKING
+
+Create a progress dashboard.
+
+Track:
+
+* Practice days
+* Speaking minutes
+* Sentences practiced
+* Shadowing sessions
+* Categories completed
+* Saved phrases
+* Frequently corrected grammar
+* Vocabulary learned
+
+Charts:
+
+* Weekly speaking time
+* Weekly practice streak
+* Category completion
+
+Do NOT make the learner feel judged.
+
+Use encouraging language.
+
+---
+
+# 18. PERSONAL DIFFICULTY AREAS
+
+Create:
+
+## “My Common Mistakes”
+
+Automatically categorize mistakes such as:
+
+* Articles
+* Tenses
+* Prepositions
+* Word order
+* Missing auxiliary verbs
+* Hindi-style sentence structure
+* Vocabulary
+* Pronunciation
+
+Example:
+
+### Your common pattern
+
+**“I am having a doubt.”**
+
+More natural:
+
+**“I have a question.”**
+
+Give 5 practice sentences based on that pattern.
+
+---
+
+# 19. SENTENCE LIBRARY
+
+Allow users to save phrases.
+
+Each saved phrase should have:
+
+* Hindi
+* English
+* Category
+* Difficulty
+* Audio
+* Practice button
+
+Filters:
+
+* Home
+* Office
+* Meeting
+* Kitchen
+* Travel
+* Daily life
+
+---
+
+# 20. SEARCH
+
+Create global search:
+
+> “Search what you want to say…”
+
+Examples:
+
+Search:
+
+**“permission”**
+
+Results:
+
+> “Can I leave a little early today?”
+
+> “Would it be okay if I leave a little early?”
+
+> “Would you mind if I left a little early?”
+
+Search:
+
+**“understand”**
+
+Results:
+
+> “I don't understand.”
+
+> “I'm not sure I understand.”
+
+> “Could you clarify that?”
+
+---
+
+# 21. DATA STRUCTURE
+
+Keep all Version 1 content in local JSON/JS files.
+
+Example:
+
+```javascript
+const lessons = [
+  {
+    id: 1,
+    category: "office",
+    situation: "daily-standup",
+    hindi: "Maine kal dashboard par kaam kiya.",
+    naturalEnglish: "I worked on the dashboard yesterday.",
+    simpleEnglish: "I worked on the dashboard.",
+    explanation: "Use the past tense because the action happened yesterday.",
+    phrases: ["I worked on...", "I'm currently working on..."],
+    difficulty: "beginner"
+  }
+];
+```
+
+Create separate data files:
+
+```text
+src/
+ ├── data/
+ │   ├── dailySentences.js
+ │   ├── officeEnglish.js
+ │   ├── meetingEnglish.js
+ │   ├── homeEnglish.js
+ │   ├── kitchenEnglish.js
+ │   ├── travelEnglish.js
+ │   ├── shadowing.js
+ │   ├── microLessons.js
+ │   └── grammar.js
+```
+
+Start with at least **200 practical sentences** across categories.
+
+---
+
+# 22. COMPONENT STRUCTURE
+
+Use reusable components:
+
+```text
+App
+ ├── Header
+ ├── Sidebar
+ ├── Dashboard
+ ├── DailyPractice
+ ├── HindiToEnglish
+ ├── SituationCategories
+ ├── SituationDetail
+ ├── ShadowingRoom
+ ├── SpeakingPractice
+ ├── MicroLessons
+ ├── SpeakingStarters
+ ├── OfficeEnglish
+ ├── SavedPhrases
+ ├── ProgressDashboard
+ └── Settings
+```
+
+Reusable components:
+
+```text
+SentenceCard
+AudioButton
+SpeakButton
+PracticeButton
+ProgressCard
+CategoryCard
+ConversationCard
+FeedbackCard
+PhraseCard
+DifficultyBadge
+```
+
+---
+
+# 23. LOCAL STORAGE
+
+Use LocalStorage for:
+
+```text
+userProgress
+completedLessons
+savedPhrases
+practiceHistory
+dailyStreak
+speakingAttempts
+commonMistakes
+settings
+```
+
+The application should continue working after closing and reopening the browser.
+
+---
+
+# 24. OFFLINE-FIRST VERSION
+
+Version 1 should work without internet after:
+
+```bash
+npm install
+npm run dev
+```
+
+Do not require an API key.
+
+Use browser-native speech capabilities where available.
+
+Clearly handle unsupported browsers:
+
+> “Voice recognition isn't available in this browser. You can still listen and practice manually.”
+
+---
+
+# 25. IMPORTANT UX RULE
+
+The application should NEVER feel like:
+
+> “Learn English grammar.”
+
+It should feel like:
+
+> “I know what I want to say. Help me say it naturally.”
+
+The primary goal is **speaking confidence and automatic sentence formation**.
+
+---
+
+# 26. HOME SCREEN SAMPLE
+
+Create a dashboard similar to:
+
+---
+
+**SpeakFlow**
+
+Think in Hindi. Speak naturally in English.
+
+Good evening 👋
+
+**What do you want to practice?**
+
+[ 🇮🇳 Hindi → English ]
+
+[ 🎧 Shadowing ]
+
+[ 🎙️ Speak for 5 min ]
+
+[ 💼 Office English ]
+
+---
+
+🔥 6 Day Streak
+
+Today: 7 / 10 minutes
+
+███████░░░
+
+---
+
+### Continue where you left off
+
+🎧 Office Stand-up — 3 min
+
+🗣️ Talking about your day — 2 min
+
+🇮🇳 10 Hindi → English sentences
+
+---
+
+### Quick situations
+
+🏠 Home   🍳 Kitchen   💼 Office
+
+👥 Meeting   📞 Phone   🛒 Shopping
+
+🚕 Travel   🍽️ Restaurant
+
+---
+
+# 27. RESPONSIVE DESIGN
+
+The website must work well on:
+
+* Desktop
+* Laptop
+* Tablet
+* Mobile
+
+Desktop should use a sidebar.
+
+Mobile should use a bottom navigation bar.
+
+---
+
+# 28. ACCESSIBILITY
+
+Include:
+
+* Keyboard navigation
+* Good contrast
+* Large buttons
+* Readable font
+* Proper labels
+* Accessible microphone controls
+
+---
+
+# 29. FINAL REQUIREMENT
+
+Do not create only a static UI mockup.
+
+Build a **functional React application** with:
+
+* Routing
+* Working buttons
+* LocalStorage
+* Search
+* Category filtering
+* Sentence practice
+* Text-to-speech
+* Speaking interaction where browser-supported
+* Progress tracking
+* Saved phrases
+* Daily practice
+* Shadowing interface
+* Real sample content
+
+Seed the application with realistic English-learning content so that it is useful immediately after running.
+
+The final output should include:
+
+1. Complete React project
+2. package.json
+3. All source files
+4. Sample learning content
+5. README.md
+6. Exact commands to run locally
+7. No backend required
+8. Clean production-quality UI
+9. No placeholder “Lorem ipsum” content
+10. Clear component architecture
+
+Most importantly, design the application around this principle:
+
+**“Don't teach me English only. Teach me how to say what I am already thinking.”**
