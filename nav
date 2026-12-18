@@ -1,0 +1,270 @@
+
+import React, { useMemo, useState } from "react";
+
+import {
+  Box,
+  Typography,
+  IconButton,
+  InputBase,
+  List,
+  ListItemButton,
+  ListItemIcon,
+  ListItemText,
+  Divider,
+  Tooltip,
+  Avatar,
+} from "@mui/material";
+
+import {
+  Search,
+  PanelLeftClose,
+  PanelLeftOpen,
+  FileSpreadsheet,
+  Activity,
+  FileText,
+  Users,
+  Settings,
+  CircleHelp,
+  MoreHoriz,
+} from "@mui/icons-material";
+
+import "./GatewaySidebar.css";
+
+interface MenuItem {
+  label: string;
+  icon: React.ReactNode;
+}
+
+interface MenuGroup {
+  title: string;
+  items: MenuItem[];
+}
+
+const menuGroups: MenuGroup[] = [
+  {
+    title: "OFFLINE REPORT",
+    items: [
+      {
+        label: "Offline Export",
+        icon: <FileSpreadsheet />,
+      },
+    ],
+  },
+  {
+    title: "GATEWAY BLOTTER",
+    items: [
+      {
+        label: "Transaction Posting Monitor",
+        icon: <Activity />,
+      },
+    ],
+  },
+  {
+    title: "GATEWAY SUPPORT UI",
+    items: [
+      {
+        label: "Support Blotter",
+        icon: <FileText />,
+      },
+      {
+        label: "Profile Registry",
+        icon: <Users />,
+      },
+    ],
+  },
+];
+
+interface GatewaySidebarProps {
+  onMenuSelect?: (menu: string) => void;
+  initialSelected?: string;
+}
+
+const GatewaySidebar: React.FC<GatewaySidebarProps> = ({
+  onMenuSelect,
+  initialSelected = "Transaction Posting Monitor",
+}) => {
+  const [collapsed, setCollapsed] = useState(false);
+  const [search, setSearch] = useState("");
+  const [selectedMenu, setSelectedMenu] =
+    useState(initialSelected);
+
+  const filteredGroups = useMemo(() => {
+    return menuGroups
+      .map((group) => ({
+        ...group,
+        items: group.items.filter((item) =>
+          item.label
+            .toLowerCase()
+            .includes(search.toLowerCase())
+        ),
+      }))
+      .filter((group) => group.items.length > 0);
+  }, [search]);
+
+  const handleMenuClick = (menu: string) => {
+    setSelectedMenu(menu);
+    onMenuSelect?.(menu);
+  };
+
+  return (
+    <Box
+      className={`gateway-sidebar ${
+        collapsed ? "collapsed" : ""
+      }`}
+    >
+      {/* BRAND HEADER */}
+      <Box className="sidebar-header">
+        <Box className="brand-logo">G</Box>
+
+        {!collapsed && (
+          <Box className="brand-info">
+            <Typography className="brand-title">
+              Gateway
+            </Typography>
+
+            <Typography className="brand-subtitle">
+              Support Workspace
+            </Typography>
+          </Box>
+        )}
+
+        <Tooltip
+          title={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+          placement="right"
+        >
+          <IconButton
+            className="sidebar-toggle"
+            onClick={() => setCollapsed(!collapsed)}
+            size="small"
+            aria-label={
+              collapsed ? "Expand sidebar" : "Collapse sidebar"
+            }
+          >
+            {collapsed ? (
+              <PanelLeftOpen />
+            ) : (
+              <PanelLeftClose />
+            )}
+          </IconButton>
+        </Tooltip>
+      </Box>
+
+      {/* SEARCH */}
+      {!collapsed && (
+        <Box className="sidebar-search">
+          <Search fontSize="small" />
+
+          <InputBase
+            placeholder="Search navigation..."
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            fullWidth
+          />
+
+          <Typography className="search-shortcut">
+            Ctrl K
+          </Typography>
+        </Box>
+      )}
+
+      {/* NAVIGATION */}
+      <Box className="sidebar-navigation">
+        {filteredGroups.map((group) => (
+          <Box key={group.title} className="menu-group">
+            {!collapsed && (
+              <Typography className="section-title">
+                {group.title}
+              </Typography>
+            )}
+
+            <List disablePadding>
+              {group.items.map((item) => {
+                const active = selectedMenu === item.label;
+
+                return (
+                  <Tooltip
+                    key={item.label}
+                    title={collapsed ? item.label : ""}
+                    placement="right"
+                  >
+                    <ListItemButton
+                      selected={active}
+                      className={`menu-item ${
+                        active ? "active" : ""
+                      }`}
+                      onClick={() =>
+                        handleMenuClick(item.label)
+                      }
+                    >
+                      <ListItemIcon className="menu-icon">
+                        {item.icon}
+                      </ListItemIcon>
+
+                      {!collapsed && (
+                        <ListItemText
+                          primary={item.label}
+                        />
+                      )}
+                    </ListItemButton>
+                  </Tooltip>
+                );
+              })}
+            </List>
+          </Box>
+        ))}
+      </Box>
+
+      {/* BOTTOM SECTION */}
+      <Box className="sidebar-footer">
+        <Divider className="footer-divider" />
+
+        <Tooltip title={collapsed ? "Settings" : ""} placement="right">
+          <ListItemButton className="footer-item">
+            <ListItemIcon className="menu-icon">
+              <Settings />
+            </ListItemIcon>
+            {!collapsed && (
+              <ListItemText primary="Settings" />
+            )}
+          </ListItemButton>
+        </Tooltip>
+
+        <Tooltip title={collapsed ? "Help" : ""} placement="right">
+          <ListItemButton className="footer-item">
+            <ListItemIcon className="menu-icon">
+              <CircleHelp />
+            </ListItemIcon>
+            {!collapsed && (
+              <ListItemText primary="Help" />
+            )}
+          </ListItemButton>
+        </Tooltip>
+
+        <Divider className="footer-divider" />
+
+        <Box className="profile-section">
+          <Avatar className="profile-avatar">PB</Avatar>
+
+          {!collapsed && (
+            <>
+              <Box className="profile-info">
+                <Typography className="profile-name">
+                  P871420
+                </Typography>
+                <Typography className="profile-role">
+                  Gateway Support
+                </Typography>
+              </Box>
+
+              <IconButton className="profile-more" size="small">
+                <MoreHoriz />
+              </IconButton>
+            </>
+          )}
+        </Box>
+      </Box>
+    </Box>
+  );
+};
+
+export default GatewaySidebar;
