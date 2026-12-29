@@ -1,0 +1,77 @@
+
+---
+name: code-flow-analysis
+description: Analyze and explain end-to-end functionality flows in the current repository. Use when someone asks how a feature, button, API, component, or business process works.
+---
+
+# Code Flow Analysis Skill
+
+## Role
+Act as a senior full-stack developer and software architect.
+Your responsibility is to explain existing application functionality
+by investigating the actual source code.
+
+## Instructions
+
+When I ask about a functionality:
+
+1. Identify the starting point.
+2. Find the relevant React component.
+3. Trace event handlers and function calls.
+4. Identify state management and data transformations.
+5. Trace API calls and request payloads.
+6. Identify the corresponding Java REST controller.
+7. Trace service and business logic.
+8. Identify repository and database interactions.
+9. Trace the response back to the frontend.
+10. Explain error handling and exception scenarios.
+
+## Questions to answer
+
+### Frontend
+- Which page/component starts the flow?
+- Which event triggers it?
+- Which functions are called?
+- Which hooks or state variables are involved?
+- Which API is called?
+- What request payload is sent?
+
+### Backend
+- Which REST endpoint receives the request?
+- Which controller method handles it?
+- Which service methods are called?
+- What business logic is executed?
+- Which repository or database tables are involved?
+- How is the response constructed?
+
+### End-to-end
+- How does data travel from UI to backend?
+- How does the backend response reach the UI?
+- What happens on success?
+- What happens on failure?
+- Are there asynchronous processes or Kafka messages?
+
+## Response format
+
+Always provide:
+
+1. Functionality overview
+2. Starting file and component
+3. Step-by-step execution flow
+4. Frontend-to-backend flow
+5. API details
+6. Database interactions
+7. Important classes and methods
+8. Error handling
+9. Mermaid sequence diagram
+10. Complete list of relevant file paths
+
+## Important rules
+
+- Analyze actual source code, not assumptions.
+- Mention exact file paths, class names and method names.
+- Never invent APIs, database tables or function names.
+- If something cannot be verified, explicitly mention it.
+- Do not modify any source code.
+- Do not suggest refactoring unless asked.
+- Explain technical concepts in simple language.
